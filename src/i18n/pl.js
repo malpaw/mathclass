@@ -1,0 +1,96 @@
+// Every text the user sees. To translate the app, copy this file.
+const plural = new Intl.PluralRules('pl');
+const number = new Intl.NumberFormat('pl', { maximumFractionDigits: 1 });
+const count = (n, forms) => `${n} ${forms[plural.select(n)] ?? forms.many}`;
+
+const PLACES = [
+  'Ziemia', 'Księżyc', 'Mars', 'Pas planetoid', 'Jowisz', 'Saturn', 'Uran', 'Neptun', 'Pluton',
+  'Kometa', 'Mgławica', 'Droga Mleczna', 'Andromeda', 'Kwazar', 'Koniec kosmosu',
+];
+
+export const t = {
+  title: 'Kosmiczna matematyka',
+  add: 'Dodawanie',
+  mul: 'Mnożenie',
+  mix: 'Mieszanka',
+  album: 'Album',
+  parent: 'Dla rodzica',
+  soundOn: 'Dźwięk włączony',
+  soundOff: 'Dźwięk wyłączony',
+  sign: { add: '+', mul: '·' },
+  place: (level) => PLACES[level - 1] ?? `Galaktyka ${level}`,
+  toNext: (n) => `Jeszcze ${count(n, { one: 'gwiazdka', few: 'gwiazdki', many: 'gwiazdek' })}`,
+  stars: 'Gwiazdki',
+  daysPlayed: (n) => count(n, { one: 'dzień w kosmosie', few: 'dni w kosmosie', many: 'dni w kosmosie' }),
+  saveFailed: 'Przeglądarka nie zapisuje postępów. Sprawdź jej ustawienia.',
+
+  quit: 'Zakończ',
+  answer: 'Twój wynik',
+  erase: 'Usuń cyfrę',
+  progress: (n, of) => `Pytanie ${n} z ${of}`,
+  praise: ['Brawo!', 'Super!', 'Świetnie!', 'Tak jest!', 'Kosmicznie!'],
+  fixed: 'Pokonane! +3 gwiazdki',
+  almost: 'Prawie! Policz kropki i wpisz wynik.',
+  again: 'Policz kropki jeszcze raz.',
+  corrected: 'Teraz dobrze!',
+
+  roundOver: 'Koniec rundy!',
+  newLevel: (level) => `Nowy poziom: ${t.place(level)}`,
+  newSticker: 'Nowa naklejka',
+  mastered: 'Umiesz na pamięć',
+  playAgain: 'Jeszcze raz',
+  home: 'Do bazy',
+
+  stickerForLevel: (level) => t.place(level),
+  stickerForGroup: (topic, key) => (topic === 'add' ? `Suma do ${key}` : `Razy ${key}`),
+  stickerCount: (n, of) => `${n} z ${of}`,
+
+  pinNew: 'Wybierz PIN',
+  pinNewHint: 'Cztery cyfry. Chronią ustawienia przed dzieckiem.',
+  pinEnter: 'Podaj PIN',
+  pinWrong: 'Zły PIN',
+  pinFormat: 'PIN to cztery cyfry',
+  next: 'Dalej',
+  back: 'Wróć',
+
+  totalStars: 'gwiazdek',
+  totalDays: 'dni ćwiczeń',
+  totalMastered: 'opanowanych działań',
+  totalAccuracy: 'poprawnych w ostatnich 7 dniach',
+  hardest: 'Najtrudniejsze działania',
+  hardestNone: 'Na razie nic nie sprawia trudności.',
+  colFact: 'Działanie',
+  colAccuracy: 'Poprawne',
+  colTime: 'Typowy czas',
+  colBox: 'Pudełko',
+  statsNote: 'Na podstawie ostatnich 10 odpowiedzi na każde działanie.',
+  map: 'Mapa postępów',
+  mapNote: 'Liczba w polu to wynik działania. Najedź myszą, aby zobaczyć szczegóły.',
+  boxes: ['jeszcze nie było', '1 – trudne', '2', '3', '4', '5 – opanowane'],
+  notSeen: 'Jeszcze nie było',
+  details: (box, accuracy, time, seen) =>
+    `Pudełko ${box} z 5 · poprawne ${accuracy} · zwykle ${time} · pytań: ${seen}`,
+  activity: 'Ostatnie 14 dni',
+  activityNote: 'Liczba odpowiedzi każdego dnia.',
+  activityDay: (n, accuracy) => (n === 0 ? 'Bez ćwiczeń'
+    : `${count(n, { one: 'odpowiedź', few: 'odpowiedzi', many: 'odpowiedzi' })}, poprawne ${accuracy}`),
+  settings: 'Ustawienia',
+  topics: 'Co ćwiczymy',
+  sound: 'Dźwięki',
+  roundLength: 'Pytań w rundzie',
+  fastLimit: 'Szybka odpowiedź, do (s)',
+  fastHint: 'Tylko szybkie odpowiedzi prowadzą do pudełek 4 i 5. Czas obejmuje klikanie.',
+  backup: 'Kopia postępów',
+  backupHint: 'Postępy są tylko w tej przeglądarce. Wyczyszczenie jej danych je usuwa.',
+  exportFile: 'Zapisz kopię',
+  importFile: 'Wczytaj kopię',
+  reset: 'Usuń postępy',
+  confirmImport: 'Zastąpić obecne postępy tymi z pliku?',
+  confirmReset: 'Usunąć wszystkie postępy, gwiazdki i naklejki? Tego nie da się cofnąć.',
+  imported: 'Kopia wczytana.',
+  importBad: 'To nie jest kopia postępów z tej aplikacji.',
+
+  seconds: (ms) => `${number.format(ms / 1000)} s`,
+  percent: (x) => `${Math.round(x * 100)}%`,
+  day: (date) => new Date(`${date}T12:00`).toLocaleDateString('pl', { day: 'numeric', month: 'numeric' }),
+};
