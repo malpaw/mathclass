@@ -2,7 +2,9 @@ name: Test and publish
 
 on:
   push:
+    branches: ['**'] # not tags, their commits are already tested on main
   pull_request:
+  workflow_dispatch: # the "Run workflow" button
 
 permissions:
   contents: read
@@ -31,7 +33,7 @@ jobs:
 
   publish:
     needs: [unit, browser]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
