@@ -1,6 +1,6 @@
 {
   "name": "mathclass",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "A small space-themed web app for practising addition and multiplication",
   "license": "GPL-3.0-or-later",

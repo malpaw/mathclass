@@ -48,7 +48,8 @@ progress, and new work starts with `git flow feature start <name>`. After clonin
 ## Publish it
 
 `.github/workflows/ci.yml` tests every push and publishes `main` to GitHub Pages. In the
-repository, set **Settings → Pages → Source** to **GitHub Actions** once.
+repository, set **Settings → Pages → Source** to **GitHub Actions** once. To publish again
+without a push, use **Run workflow** on the Actions tab with the `main` branch.
 
 ## Forgotten PIN
 
